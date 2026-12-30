@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>国际贸易学选择题刷题</title>
+<style>
+  :root{
+    --bg:#eef2f5; --card:#ffffff; --ink:#16232c; --muted:#5b6d78; --line:#d8e1e7;
+    --brand:#0c5a6e; --brand-ink:#ffffff; --accent:#e8a33d;
+    --ok:#177245; --ok-bg:#e2f2e7; --bad:#b3261e; --bad-bg:#fbe7e5;
+    --chip:#e3edf1; --shadow:0 1px 3px rgba(18,38,48,.10),0 6px 18px rgba(18,38,48,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e151a; --card:#17222a; --ink:#e8eff3; --muted:#9db0bb; --line:#2b3b45;
+      --brand:#2b8aa5; --brand-ink:#ffffff; --accent:#e8a33d;
+      --ok:#5fc98d; --ok-bg:#16301f; --bad:#ff9d94; --bad-bg:#3a1d1a;
+      --chip:#1f303b; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    font-size:16px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:18px 16px 40px}
+  h1{font-size:24px;line-height:1.3;margin:4px 0 4px;font-weight:800;letter-spacing:.01em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  h2{font-size:17px;margin:26px 0 10px;font-weight:750}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+  .stat span{color:var(--muted);font-size:13px}
+  .big-btn{
+    display:block;width:100%;min-height:60px;border-radius:16px;background:var(--brand);color:var(--brand-ink);
+    font-size:19px;font-weight:800;padding:14px 16px;box-shadow:var(--shadow);text-align:center;
+  }
+  .big-btn small{display:block;font-size:13px;font-weight:500;opacity:.88;margin-top:2px}
+  .big-btn:active{transform:scale(.99)}
+  .row-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ghost-btn{
+    min-height:54px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);
+    font-weight:700;font-size:16px;padding:10px 8px;box-shadow:var(--shadow);
+  }
+  .ghost-btn small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;margin-top:1px}
+  .ghost-btn[disabled]{opacity:.45;cursor:default}
+  .chap-list{display:flex;flex-direction:column;gap:9px}
+  .chap{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:60px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;box-shadow:var(--shadow);
+  }
+  .chap:active{border-color:var(--brand)}
+  .chap .num{
+    flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--chip);color:var(--brand);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;
+  }
+  @media (prefers-color-scheme: dark){ .chap .num{color:#7fc6da} }
+  .chap .mid{flex:1;min-width:0}
+  .chap .t{display:block;font-weight:750;font-size:16px}
+  .chap .f{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+  .chap .meta{flex:0 0 64px;text-align:right;color:var(--muted);font-size:13px;line-height:1.35}
+  .chap .meta b{color:var(--ink);font-size:14px}
+  .sessions{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .session{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;font-size:14px;border-top:1px solid var(--line)}
+  .session:first-child{border-top:none}
+  .session .when{color:var(--muted);font-size:13px}
+  .empty{color:var(--muted);font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
+  .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:28px;line-height:1.7}
+  .link-btn{color:var(--muted);text-decoration:underline;font-size:13px;min-height:36px;padding:6px 10px}
+  /* quiz */
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .quiz-mode{font-weight:750;font-size:15px}
+  .exit-btn{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--muted)}
+  .progress{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin-bottom:6px}
+  .progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+  .progress-text{color:var(--muted);font-size:13px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:var(--shadow)}
+  .qtag{display:inline-block;background:var(--chip);color:var(--brand);font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+  @media (prefers-color-scheme: dark){ .qtag{color:#7fc6da} }
+  .stem{font-size:18px;font-weight:650;line-height:1.6;margin:0 0 16px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;min-height:54px;
+    border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;background:var(--card);font-size:16px;line-height:1.5;
+  }
+  .opt .letter{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--chip);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-top:1px;
+  }
+  .opt:not([disabled]):active{border-color:var(--brand)}
+  .opt[disabled]{cursor:default;opacity:1;color:var(--ink)}
+  .opt.is-ok{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.is-ok .letter{background:var(--ok);color:#fff}
+  .opt.is-bad{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.is-bad .letter{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.55}
+  .explain{margin-top:16px;border-radius:13px;padding:13px 14px;font-size:15px;line-height:1.65;display:none}
+  .explain.show{display:block}
+  .explain.ok{background:var(--ok-bg)}
+  .explain.bad{background:var(--bad-bg)}
+  .explain .verdict{font-weight:850;font-size:16px;margin-bottom:4px}
+  .explain.ok .verdict{color:var(--ok)}
+  .explain.bad .verdict{color:var(--bad)}
+  .next-btn{
+    display:none;width:100%;min-height:56px;margin-top:16px;border-radius:15px;background:var(--brand);
+    color:var(--brand-ink);font-size:18px;font-weight:800;padding:13px;
+  }
+  .next-btn.show{display:block}
+  /* result */
+  .score-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 16px;text-align:center;box-shadow:var(--shadow)}
+  .score-card .pct{font-size:52px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}
+  .score-card .of{color:var(--muted);font-size:15px}
+  .score-card .word{font-size:16px;font-weight:700;margin-top:8px}
+  .breakdown{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .bd-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+  .bd-row:first-child{border-top:none}
+  .bd-row .name{flex:1;min-width:0}
+  .bd-row .bar{flex:0 0 84px;height:7px;border-radius:99px;background:var(--chip);overflow:hidden}
+  .bd-row .bar i{display:block;height:100%;background:var(--brand)}
+  .bd-row .n{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .review-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px}
+  .review-item .stem{font-size:16px;margin-bottom:8px}
+  .review-item .ans{font-size:14.5px;line-height:1.65}
+  .review-item .ans .mine{color:var(--bad);font-weight:700}
+  .review-item .ans .right{color:var(--ok);font-weight:700}
+  .review-item .exp{color:var(--muted);font-size:14px;line-height:1.65;margin-top:6px}
+  details.review-item summary{cursor:pointer;font-weight:650;font-size:15.5px;line-height:1.55;min-height:36px;list-style:none}
+  details.review-item summary::-webkit-details-marker{display:none}
+  details.review-item summary::after{content:"  · 点开看答案";color:var(--muted);font-size:13px;font-weight:500}
+  details.review-item[open] summary::after{content:""}
+  .hidden{display:none !important}
+  @media (prefers-reduced-motion: reduce){ .progress i{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首页 -->
+  <section id="view-home">
+    <h1>国际贸易学 · 选择题刷题</h1>
+    <p class="sub">60道单选，10章各6题。答一题判一题，错题自动进错题本。</p>
+
+    <div class="stats">
+      <div class="stat"><b id="st-total">0</b><span>累计答题</span></div>
+      <div class="stat"><b id="st-acc">—</b><span>总正确率</span></div>
+      <div class="stat"><b id="st-wrong">0</b><span>错题本</span></div>
+    </div>
+
+    <button class="big-btn" id="btn-mixed">混合随机刷全部60题<small>10章打乱顺序，模拟考试手感</small></button>
+    <div class="row-btns">
+      <button class="ghost-btn" id="btn-wrong-quiz">重练错题<small id="wrong-quiz-sub">错题本是空的</small></button>
+      <button class="ghost-btn" id="btn-wrong-list">看错题本<small>逐题看答案和解析</small></button>
+    </div>
+
+    <h2>按章刷</h2>
+    <div class="chap-list" id="chap-list"></div>
+
+    <h2>最近成绩单</h2>
+    <div id="session-box"></div>
+
+    <p class="foot">
+      这个文件保存到手机本地，用浏览器打开就能刷，断网也能用。<br>
+      错题和进度存在这台设备的浏览器里，换浏览器会重新开始。<br>
+      <button class="link-btn" id="btn-reset">清空全部进度和错题本</button>
+    </p>
+  </section>
+
+  <!-- 答题 -->
+  <section id="view-quiz" class="hidden">
+    <div class="quiz-top">
+      <div class="quiz-mode" id="quiz-mode"></div>
+      <button class="exit-btn" id="btn-exit">退出</button>
+    </div>
+    <div class="progress"><i id="progress-bar" style="width:0%"></i></div>
+    <div class="progress-text" id="progress-text"></div>
+    <div class="qcard">
+      <span class="qtag" id="q-tag"></span>
+      <p class="stem" id="q-stem"></p>
+      <div class="opts" id="q-opts"></div>
+      <div class="explain" id="q-explain"></div>
+      <button class="next-btn" id="btn-next">下一题</button>
+    </div>
+  </section>
+
+  <!-- 成绩单 -->
+  <section id="view-result" class="hidden">
+    <h1 id="result-title">成绩单</h1>
+    <p class="sub" id="result-sub"></p>
+    <div class="score-card">
+      <div class="pct" id="result-pct">—</div>
+      <div class="of" id="result-of"></div>
+      <div class="word" id="result-word"></div>
+    </div>
+    <h2>各章表现</h2>
+    <div class="breakdown" id="result-breakdown"></div>
+    <div id="result-wrong-box"></div>
+    <div style="height:18px"></div>
+    <button class="big-btn" id="btn-again">再来一轮</button>
+    <div class="row-btns">
+      <button class="ghost-btn" id="btn-result-wrong">重练错题<small id="result-wrong-sub"></small></button>
+      <button class="ghost-btn" id="btn-result-home">回首页<small>选章节继续刷</small></button>
+    </div>
+  </section>
+
+  <!-- 错题本 -->
+  <section id="view-wrong" class="hidden">
+    <h1>错题本</h1>
+    <p class="sub" id="wrong-sub"></p>
+    <div id="wrong-items"></div>
+    <button class="big-btn" id="btn-wrong-start">重练这些错题<small>答对自动移出错题本</small></button>
+    <div class="row-btns">
+      <button class="ghost-btn" id="btn-wrong-home">回首页</button>
+      <button class="ghost-btn" id="btn-wrong-clear">清空错题本</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+var DATA = {"chapters":[{"chapter":1,"title":"导论","focus":"总/专门贸易、服务贸易四类型、顺差逆差别搞反"},{"chapter":2,"title":"古典贸易理论","focus":"绝对优势看产量，比较优势看机会成本"},{"chapter":3,"title":"要素禀赋理论（H-O）","focus":"丰裕度、密集度、S-S、H-O-S、贸易条件"},{"chapter":4,"title":"当代贸易理论","focus":"内外规模经济、生命周期、IIT指数会算"},{"chapter":5,"title":"关税","focus":"关税分类、ERP计算、最优关税、倾销类型"},{"chapter":6,"title":"非关税壁垒","focus":"配额、VER、技术壁垒、政府采购与产业政策"},{"chapter":7,"title":"出口鼓励与其他政策","focus":"出口补贴、经济特区、出口限制对象"},{"chapter":8,"title":"贸易保护理论","focus":"李斯特、普惠制三性、战略性贸易与博弈"},{"chapter":9,"title":"全球化与WTO","focus":"非歧视原则、最惠国、GATT与WTO区别"},{"chapter":10,"title":"区域经济一体化","focus":"一体化四级、贸易创造与贸易转移"}],"questions":[{"id":"c1q1","chapter":1,"stem":"总贸易与专门贸易的统计标准分别是（　）。","options":["总贸易以关境为标准，专门贸易以国境为标准","总贸易以国境为标准，专门贸易以关境为标准","两者都以国境为标准","两者都以关境为标准"],"answer":1,"explanation":"课件定义：总贸易值以国境为统计标准，专门贸易值以关境为统计标准。陷阱是把两者对调——记住“总”对应更大的国境范围。"},{"id":"c1q2","chapter":1,"stem":"外国留学生来中国学习、外国游客来中国旅游，按服务贸易的四种类型划分，属于（　）。","options":["跨境交付","商业存在","境外消费","自然人流动"],"answer":2,"explanation":"消费者移动到服务提供者境内接受服务是境外消费。陷阱：自然人流动是提供者以自然人身份去国外（如出国讲学、行医），移动方向正好相反。"},{"id":"c1q3","chapter":1,"stem":"中国某银行在伦敦设立分行向当地客户提供金融服务，属于服务贸易中的（　）。","options":["跨境交付","境外消费","自然人流动","商业存在"],"answer":3,"explanation":"服务企业到国外开业设点是商业存在。陷阱：跨境交付是服务本身跨国界而提供者和消费者都不移动（如国外银行为本国居民提供服务）。"},{"id":"c1q4","chapter":1,"stem":"某国一年出口总值800亿美元、进口总值950亿美元，该国的贸易差额状况是（　）。","options":["贸易顺差150亿美元","贸易逆差150亿美元","贸易顺差1750亿美元","贸易平衡"],"answer":1,"explanation":"贸易差额＝出口总值－进口总值＝－150亿，进口大于出口为贸易逆差（入超）。陷阱：顺差是出口大于进口，别只看差额绝对值。"},{"id":"c1q5","chapter":1,"stem":"甲国商人从乙国进口商品，不是为了本国生产或消费，而是再向丙国出口。甲国商人从事的这种贸易是（　）。","options":["直接贸易","转口贸易","过境贸易","复进口贸易"],"answer":1,"explanation":"课件定义：从生产国进口、再向第三国出口即转口贸易（Entrepot Trade）。陷阱：直接贸易是生产国与消费国之间直接进行的贸易，没有中间商转手。"},{"id":"c1q6","chapter":1,"stem":"下列关于国际贸易与对外贸易的说法，正确的是（　）。","options":["国际贸易是从一个国家角度看的贸易","对外贸易是从世界范围看的贸易","国际贸易是世界各国对外贸易的总和","两者是同一概念的不同叫法"],"answer":2,"explanation":"对外贸易是站在一个国家立场说的，国际贸易是世界各国对外贸易的总和。陷阱在视角：A、B把两者的视角对调了。"},{"id":"c2q1","chapter":2,"stem":"每单位劳动的产出：甲国小麦6、布4；乙国小麦2、布3。按绝对优势理论，（　）。","options":["甲国在小麦和布上都有绝对优势","乙国在布上有绝对优势","甲国只有小麦的绝对优势","两国各有一种绝对优势"],"answer":0,"explanation":"绝对优势看产量高低：小麦6>2、布4>3，甲国两种产品都有绝对优势。陷阱：乙国布的相对劣势较小，但那是比较优势的判断，不是绝对优势。"},{"id":"c2q2","chapter":2,"stem":"每单位劳动的产出：甲国小麦6、布4；乙国小麦2、布3。按比较优势理论，两国的分工应是（　）。","options":["甲国生产布，乙国生产小麦","甲国生产小麦，乙国生产布","甲国两种都生产，乙国不生产","无法判断"],"answer":1,"explanation":"看机会成本：甲国1单位小麦的机会成本是4/6≈0.67单位布，乙国是3/2=1.5单位布，甲国小麦机会成本低→甲产小麦、乙产布。陷阱：甲国虽两种都占绝对优势，仍应按比较优势分工。"},{"id":"c2q3","chapter":2,"stem":"甲国生产1单位小麦的机会成本是0.67单位布，乙国是1.5单位布。两国贸易时，1单位小麦的国际交换价格（以布计）落在哪个区间双方都能获益？（　）","options":["低于0.67单位布","高于1.5单位布","0.67与1.5单位布之间","恰好等于0.67单位布"],"answer":2,"explanation":"交换比例必须介于两国国内机会成本之间，双方才都比自给自足划算。陷阱：等于某一国的机会成本时，该国无利可图，不算双赢区间。"},{"id":"c2q4","chapter":2,"stem":"比较优势理论的提出者及其代表作是（　）。","options":["亚当·斯密，《国富论》","大卫·李嘉图，《政治经济学及赋税原理》","赫克歇尔与俄林，要素禀赋理论","克鲁格曼，新贸易理论"],"answer":1,"explanation":"比较优势是李嘉图提出的；斯密提出的是绝对优势。陷阱：两人都是古典学派，常被对调——斯密“绝对”、李嘉图“比较”。"},{"id":"c2q5","chapter":2,"stem":"重商主义的核心主张是（　）。","options":["自由贸易使各国共同获益","一国应多出口少进口，积累金银货币","按比较优势分工生产","保护幼稚产业直到成熟"],"answer":1,"explanation":"重商主义把金银看作财富，主张奖出限入、追求贸易顺差。陷阱：保护幼稚产业是李斯特的观点，不是重商主义；自由贸易与比较优势恰恰是反对重商主义的。"},{"id":"c2q6","chapter":2,"stem":"下列哪一项是李嘉图比较优势模型的基本假设？（　）","options":["两国生产技术相同，要素禀赋不同","劳动是唯一的生产要素且在一国国内可自由流动、国际间不能流动","存在规模经济和不完全竞争","各国需求偏好完全相同且收入水平相同"],"answer":1,"explanation":"李嘉图模型是单一要素（劳动）模型，贸易起因是劳动生产率（技术）差异。陷阱：技术相同、禀赋不同是H-O模型的假设；规模经济是当代理论的假设。"},{"id":"c3q1","chapter":3,"stem":"甲国资本/劳动比率（K/L）高于乙国，纺织品是劳动密集型产品、汽车是资本密集型产品。按H-O理论，（　）。","options":["甲国出口纺织品，进口汽车","甲国出口汽车，进口纺织品","乙国出口汽车，进口纺织品","两国都出口汽车"],"answer":1,"explanation":"甲国资本相对丰裕，应出口资本密集型汽车、进口劳动密集型纺织品。陷阱：先判丰裕度（K/L高=资本丰裕），再对密集度，别把两步对调。"},{"id":"c3q2","chapter":3,"stem":"判断一国是资本丰裕还是劳动丰裕，H-O理论使用的标准是（　）。","options":["资本总量与劳动总量的绝对数量","资本与劳动的相对比率（K/L）与别国比较","工资水平的高低","出口产品的种类多少"],"answer":1,"explanation":"要素丰裕度是相对概念，看K/L比率与别国比较，不是绝对量。陷阱：一国资本总量大但人口更多，仍可能是劳动丰裕国。"},{"id":"c3q3","chapter":3,"stem":"斯托尔珀—萨缪尔森定理（S-S定理）的主要结论是（　）。","options":["贸易使各国要素价格完全相等","某种商品价格上升，会提高该商品密集使用的要素的实际报酬，降低另一要素的实际报酬","一种要素增加会使密集使用该要素的产品产量增加","经济增长必然改善贸易条件"],"answer":1,"explanation":"S-S定理讲商品价格变化对要素实际报酬的影响。陷阱：A是H-O-S（要素价格均等化），C是雷布津斯基定理，三个定理别串。"},{"id":"c3q4","chapter":3,"stem":"生产要素价格均等化定理（H-O-S定理）认为，自由贸易最终会使（　）。","options":["各国工资和利率的绝对水平完全相同","两国同种要素的价格趋于相等","劳动丰裕国工资下降","资本丰裕国利率上升"],"answer":1,"explanation":"H-O-S：商品贸易替代要素流动，使两国同种要素价格趋于均等。陷阱：劳动丰裕国出口劳动密集品，劳动需求上升、工资应上升，C方向反了。"},{"id":"c3q5","chapter":3,"stem":"某国出口价格指数为120，进口价格指数为100（基期均为100），该国的贸易条件（TOT）为（　）。","options":["83.3","100","120","220"],"answer":2,"explanation":"TOT＝出口价格指数/进口价格指数×100＝120/100×100＝120，贸易条件改善。陷阱：分子分母别颠倒，颠倒就得到83.3。"},{"id":"c3q6","chapter":3,"stem":"贫困化增长最容易发生在下列哪种情形？（　）","options":["小国，出口产品世界需求弹性大","大国，经济增长偏向出口部门，且出口产品世界需求缺乏弹性","增长偏向进口替代部门","贸易条件不断改善的国家"],"answer":1,"explanation":"贫困化增长需要：大国能影响世界价格、增长偏向出口、出口需求缺乏弹性，贸易条件恶化幅度超过增长收益。陷阱：小国是价格接受者，增长不会压低世界价格，不会贫困化。"},{"id":"c4q1","chapter":4,"stem":"内部规模经济与外部规模经济的区别是（　）。","options":["内部规模经济来自企业自身规模扩大，外部规模经济来自行业规模扩大","内部规模经济来自行业集聚，外部规模经济来自企业扩大","两者都来自企业自身规模扩大","外部规模经济只存在于农业"],"answer":0,"explanation":"内部：单个企业产量扩大、平均成本下降；外部：整个行业规模扩大（集聚）使每个企业成本下降。陷阱是把来源对调——“内部”指企业内部。"},{"id":"c4q2","chapter":4,"stem":"偏好相似理论（林德）认为，工业制成品贸易主要发生在（　）。","options":["收入水平相差悬殊的国家之间","人均收入水平相近、需求偏好相似的国家之间","要素禀赋完全相同的国家之间","劳动丰裕国与资本丰裕国之间"],"answer":1,"explanation":"林德从需求角度解释：收入相近→需求结构相似→制成品产业内贸易多。陷阱：D是H-O的解释方向，偏好相似恰恰解释H-O解释不了的发达国家间贸易。"},{"id":"c4q3","chapter":4,"stem":"按产品生命周期理论，产品进入成熟期、生产技术标准化之后，生产往往转移到（　）。","options":["创新国国内继续扩大","其他发达国家","劳动成本较低的发展中国家","原材料产地国家"],"answer":2,"explanation":"生命周期：创新期在创新国生产出口→成熟期扩散到其他发达国→标准化期成本竞争为主，转移到低工资发展中国家，创新国反而进口。陷阱：别把成熟期与标准化期的转移对象混为一谈。"},{"id":"c4q4","chapter":4,"stem":"某国某产业出口80亿美元、进口20亿美元，该产业的产业内贸易指数（IIT）为（　）。","options":["0.25","0.4","0.6","1.0"],"answer":1,"explanation":"IIT＝1－|X－M|/(X＋M)＝1－60/100＝0.4。陷阱：|X－M|/(X＋M)＝0.6是产业间贸易的比重，公式前面有个“1－”，别漏。"},{"id":"c4q5","chapter":4,"stem":"产业内贸易指数IIT＝1表示（　）。","options":["该产业只有出口没有进口","该产业进出口完全相等，全部是产业内贸易","该产业只有进口没有出口","该产业不存在贸易"],"answer":1,"explanation":"X＝M时|X－M|＝0，IIT＝1，进出口平衡、纯产业内贸易。陷阱：只有出口或只有进口时IIT＝0，正好相反。"},{"id":"c4q6","chapter":4,"stem":"恩格尔定律对贸易的启示是：随着收入提高，居民支出中（　）。","options":["食品等初级产品比重上升，制成品比重下降","食品等必需品比重下降，对制成品和服务的需求比重上升","所有商品支出比重不变","进口需求必然下降"],"answer":1,"explanation":"恩格尔系数随收入上升而下降，需求结构向制成品、服务升级。陷阱：A方向反了——收入越低，食品支出占比越高。"},{"id":"c5q1","chapter":5,"stem":"按每单位进口商品征收固定金额（如每吨征收200元）的关税是（　）。","options":["从价税","从量税","混合税","选择税"],"answer":1,"explanation":"从量税按数量（重量、件数）计征固定金额；从价税按价格百分比。陷阱：混合税是两者同时征收，选择税是两者择一（通常择高）。"},{"id":"c5q2","chapter":5,"stem":"某最终产品名义关税率20%，其进口投入品占产品价值的60%，投入品关税率10%。该产品的有效保护率（ERP）为（　）。","options":["20%","26%","35%","50%"],"answer":2,"explanation":"ERP＝(t－a·tᵢ)/(1－a)＝(20%－60%×10%)/(1－60%)＝14%/40%＝35%。陷阱：有效保护看附加价值的增加百分比，分母是附加价值占比40%，不是100%。"},{"id":"c5q3","chapter":5,"stem":"某最终产品名义关税率10%，进口投入品占产品价值50%，投入品关税率30%。该产品的有效保护率（ERP）为（　）。","options":["10%","0","－10%","25%"],"answer":2,"explanation":"ERP＝(10%－50%×30%)/(1－50%)＝(－5%)/50%＝－10%，负保护。陷阱：投入品税率高于最终产品时，有效保护可以为负，名义税率10%是迷惑项。"},{"id":"c5q4","chapter":5,"stem":"关于最优关税，下列说法正确的是（　）。","options":["小国征收最优关税能改善贸易条件","最优关税只对能影响世界价格的大国存在，且税率不是越高越好","关税率越高，净福利越大","最优关税就是禁止性关税"],"answer":1,"explanation":"大国征税压低进口品世界价格、改善贸易条件，收益与扭曲损失权衡出最优税率。陷阱：小国是价格接受者，征税只造成净损失，最优关税为零。"},{"id":"c5q5","chapter":5,"stem":"企业为处理临时积压库存，短期内以低于正常价格向国外抛售商品，属于（　）。","options":["持续性倾销","掠夺性倾销","偶然性倾销","反倾销"],"answer":2,"explanation":"偶然性倾销是短期处理过剩库存；持续性倾销是长期价格歧视；掠夺性倾销是先低价挤垮对手再提价垄断。陷阱看动机和持续时间。"},{"id":"c5q6","chapter":5,"stem":"一国征收反补贴税的前提是（　）。","options":["进口商品价格低于国内价格即可","出口国政府给予补贴，且对进口国国内产业造成实质损害","进口数量增长过快","出口国货币贬值"],"answer":1,"explanation":"反补贴针对政府补贴行为，还须证明对国内产业造成实质损害。陷阱：价格低本身是倾销（反倾销）的事；反补贴看的是补贴+损害两个条件。"},{"id":"c6q1","chapter":6,"stem":"绝对配额与关税配额的区别是（　）。","options":["绝对配额超过限额后仍可进口但要缴高关税","关税配额在限额内征收低关税或免税，超额部分征收高关税；绝对配额超过限额禁止进口","两者完全相同","关税配额不允许任何进口"],"answer":1,"explanation":"关税配额是“限额内低税、超额高税”，仍可进口；绝对配额是硬上限，超了不准进。陷阱是把两者的超额处理对调。"},{"id":"c6q2","chapter":6,"stem":"自愿出口限制（VER）的实质是（　）。","options":["出口国主动减少出口，与进口国无关","在进口国压力下，出口国“自愿”限制对该国的出口数量","进口国对出口国征收的关税","WTO倡导的自由贸易措施"],"answer":1,"explanation":"VER名义上是出口国自愿，实际是进口国以更严厉措施相威胁逼出来的数量限制，可规避WTO对配额的禁止。陷阱：“自愿”二字是名义，实质是进口国的保护手段。"},{"id":"c6q3","chapter":6,"stem":"下列哪一项属于技术性贸易壁垒？（　）","options":["进口配额","对进口食品制定严格的卫生检疫标准和包装标签要求","反倾销税","出口补贴"],"answer":1,"explanation":"技术性贸易壁垒以技术法规、标准、合格评定、卫生检疫等为手段。陷阱：配额是数量限制、反倾销税是关税措施，都不属于技术性壁垒。"},{"id":"c6q4","chapter":6,"stem":"把劳工标准（如禁止童工、最低工资）与贸易挂钩、对不符合标准的进口商品加以限制，这种做法常被批评为（　）。","options":["自由贸易","以保护劳工之名行贸易保护之实的新型非关税壁垒","关税同盟","最惠国待遇"],"answer":1,"explanation":"劳工标准壁垒是发达国家常用的新型非关税壁垒，发展中国家认为其削弱了自身的劳动成本优势。陷阱：它限制进口，本质是保护手段，不是自由贸易。"},{"id":"c6q5","chapter":6,"stem":"政府采购政策作为非关税壁垒，指的是（　）。","options":["政府在国际市场上自由竞价采购","政府优先购买本国产品，歧视外国供应商","政府补贴出口企业","政府统一制定进口价格"],"answer":1,"explanation":"政府采购壁垒是政府采购时优先本国货、排斥外国供应商，属歧视性国内政策。陷阱：补贴出口是出口鼓励政策，不是政府采购壁垒。"},{"id":"c6q6","chapter":6,"stem":"产业政策作为影响进口的国内经济政策，其贸易保护效果主要来自（　）。","options":["直接禁止进口","扶持本国产业提高竞争力，间接替代进口","对进口商品征税","限制出口数量"],"answer":1,"explanation":"产业政策通过补贴、扶持本国产业增强竞争力，间接减少进口依赖，属间接的非关税壁垒。陷阱：它不直接设限，这正是它隐蔽、易规避规则之处。"},{"id":"c7q1","chapter":7,"stem":"出口补贴与生产补贴相比，一般认为（　）。","options":["出口补贴的净福利损失更小","生产补贴只扭曲生产、不扭曲消费，净福利损失通常更小","两者福利效果完全相同","生产补贴会同时扭曲生产和消费"],"answer":1,"explanation":"出口补贴抬高国内价格，生产扭曲+消费扭曲双重损失；生产补贴只补生产者，国内消费价格不变，损失更小。课件电视机例：出口补贴净福利－1000美元，生产补贴－500美元。"},{"id":"c7q2","chapter":7,"stem":"经济特区（如出口加工区、自由贸易区）的共同特点是（　）。","options":["位于国境之外、关境之内","位于一国国境之内、关境之外，实行特殊优惠政策以鼓励出口","完全不受本国法律管辖","只允许进口不允许出口"],"answer":1,"explanation":"口诀“国境内、关境外、为出口”：特区在国境内但海关监管上视为关境外，享受免税等优惠。陷阱是把国境/关境对调。"},{"id":"c7q3","chapter":7,"stem":"下列哪类商品最可能成为一国限制出口的对象？（　）","options":["产能过剩的普通消费品","战略物资、稀缺资源和尖端技术产品","劳动密集型纺织品","季节性农产品"],"answer":1,"explanation":"出口限制对象主要是战略物资、稀缺资源、高技术产品等涉及国家安全与资源保护的商品。陷阱：普通消费品和劳动密集品是鼓励出口的对象，不是限制对象。"},{"id":"c7q4","chapter":7,"stem":"出口补贴对出口国国内市场的影响是（　）。","options":["国内价格下降，消费者受益","国内价格上升，生产者受益、消费者受损","国内价格不变","国内供给减少"],"answer":1,"explanation":"补贴使出口更有利可图，国内价格被拉升到世界价格+补贴水平，生产者得益、消费者受损。陷阱：别以为补贴只影响国外市场，国内消费者要为此买单。"},{"id":"c7q5","chapter":7,"stem":"相机保护（或有保护）措施的特点是（　）。","options":["长期固定不变的关税","针对倾销、补贴、进口激增等特定情形临时采取的保护措施，如反倾销、反补贴、保障措施","只保护农业的措施","出口国主动采取的措施"],"answer":1,"explanation":"相机保护是“视情形而定”的临时性保护：反倾销、反补贴、保障措施都属此类。陷阱：它不是常设关税，而是满足条件才启动、用完即止。"},{"id":"c7q6","chapter":7,"stem":"大国实施出口补贴对贸易条件的影响是（　）。","options":["改善贸易条件","恶化贸易条件（压低出口品世界价格）","对贸易条件无影响","使进口价格上升"],"answer":1,"explanation":"大国补贴扩大出口供给，压低世界价格，贸易条件恶化，这是出口补贴净损失的重要来源。陷阱：补贴看似帮出口商，宏观上却让本国商品卖得更便宜。"},{"id":"c8q1","chapter":8,"stem":"李斯特保护幼稚产业理论的核心主张是（　）。","options":["永久保护所有国内产业","对有发展前途的幼稚产业暂时保护，待其成熟后再参与自由竞争","只保护农业","全面实行自由贸易"],"answer":1,"explanation":"李斯特主张阶段性保护：幼稚产业先保护、成熟后放开竞争。陷阱：“暂时”是关键，永久保护不是李斯特的主张。"},{"id":"c8q2","chapter":8,"stem":"普惠制（普遍优惠制）的三项基本原则是（　）。","options":["互惠、透明、公平","普遍的、非歧视的、非互惠的","最惠国、国民待遇、透明度","自愿、平等、互利"],"answer":1,"explanation":"口诀“普惠制三性”：普遍性、非歧视性、非互惠性——发达国家单方面给发展中国家优惠，不要求对等。陷阱：非互惠恰恰与一般贸易谈判的互惠原则相反。"},{"id":"c8q3","chapter":8,"stem":"战略性贸易政策的理论基础是（　）。","options":["完全竞争和规模收益不变","不完全竞争和规模经济，政府干预可帮助本国企业夺取超额利润","要素禀赋差异","需求偏好相似"],"answer":1,"explanation":"战略性贸易政策（如补贴波音/空客式竞争）建立在寡头垄断+规模经济上，政府补贴改变竞争格局、转移利润。陷阱：完全竞争下政府干预只会造成扭曲，没有战略性收益。"},{"id":"c8q4","chapter":8,"stem":"两国贸易博弈中，若双方都实行保护，结果是（0，0）；单方保护者得益、对方受损；双方自由贸易都得益。这一博弈说明（　）。","options":["保护是占优策略，单边行动易陷入都保护的囚徒困境，需要国际协调","自由贸易是占优策略，无需任何协调","保护对双方都有利","博弈结果与政策选择无关"],"answer":0,"explanation":"每国单看都想保护（占优策略），结果双方都保护、福利为（0，0），劣于都自由贸易——这正是需要WTO等多边协调的原因。陷阱：个体理性导致集体非理性，是囚徒困境的标志。"},{"id":"c8q5","chapter":8,"stem":"李斯特划分的经济发展五阶段中，主张实行保护贸易政策的是（　）。","options":["原始未开化阶段","畜牧阶段","农工业阶段（工业正在兴起）","农工商业阶段（工业高度发达）"],"answer":2,"explanation":"五阶段：原始→畜牧→农业→农工业→农工商业。农工业阶段工业幼稚、需保护；到了农工商业阶段应转向自由贸易。陷阱：保护只适用于中间阶段，不是越发达越保护。"},{"id":"c8q6","chapter":8,"stem":"幼稚产业保护要成立，被保护产业通常应满足的条件是（　）。","options":["永远无法与外国竞争","经过暂时保护后将来能够自立竞争，且未来收益超过保护成本","已经是世界领先产业","只生产奢侈品"],"answer":1,"explanation":"幼稚产业三条件大意：现在竞争不过、保护后能成长自立、长远收益大于保护代价。陷阱：永远长不大的产业不值得保护，那是落后产业不是幼稚产业。"},{"id":"c9q1","chapter":9,"stem":"WTO非歧视原则主要包括（　）。","options":["最惠国待遇和国民待遇","普惠制和关税减让","透明度和公平贸易","自由贸易和公平竞争"],"answer":0,"explanation":"非歧视原则两大支柱：最惠国待遇（对外国一视同仁）+国民待遇（外国产品与本国产品同等待遇）。陷阱：普惠制是非歧视的例外，不是其组成部分。"},{"id":"c9q2","chapter":9,"stem":"最惠国待遇的含义是（　）。","options":["给予某国最优惠的特殊待遇，其他国家没有","一成员给予任何一国的优惠待遇，应立即无条件给予所有其他成员","只对最不发达国家给予优惠","进口商品与本国商品同等待遇"],"answer":1,"explanation":"最惠国待遇名不副实：不是“最优惠的特殊待遇”，而是“给一个、给全部”的无歧视。陷阱在字面——D是国民待遇，别混。"},{"id":"c9q3","chapter":9,"stem":"国民待遇原则要求（　）。","options":["外国产品在进口后享受不低于本国同类产品的待遇","所有外国产品免税进口","本国产品出口享受补贴","对所有国家征收相同关税"],"answer":0,"explanation":"国民待遇管的是“进口之后”：税收、法规上外国货与本国货一视同仁。陷阱：D说的是最惠国待遇（对不同国家一视同仁），两者管辖环节不同。"},{"id":"c9q4","chapter":9,"stem":"GATT与WTO的关系是（　）。","options":["两者是同一个组织的不同名称","GATT是临时性多边协定，WTO是1995年成立的正式国际组织，取代GATT并扩大管辖范围","WTO先成立，GATT是其下属机构","GATT管服务贸易，WTO管货物贸易"],"answer":1,"explanation":"GATT（1947）是临时协定，只管货物贸易；WTO（1995）是正式组织，管辖扩大到服务贸易、知识产权等。陷阱：D把管辖范围说反了。"},{"id":"c9q5","chapter":9,"stem":"下列哪一项是WTO最惠国待遇原则的例外？（　）","options":["国民待遇","区域经济一体化安排（如自由贸易区）和普惠制","透明度原则","关税减让谈判"],"answer":1,"explanation":"自由贸易区/关税同盟内部优惠、普惠制给发展中国家的优惠，都是最惠国待遇的合法例外。陷阱：国民待遇本身是非歧视原则的一部分，不是例外。"},{"id":"c9q6","chapter":9,"stem":"经济全球化的主要表现不包括（　）。","options":["贸易全球化","生产全球化","金融全球化","各国完全取消边境和主权"],"answer":3,"explanation":"全球化表现为贸易、生产、金融的跨国融合，但国家主权和边境依然存在。陷阱：D是夸大说法，全球化不等于国家消亡。"},{"id":"c10q1","chapter":10,"stem":"按一体化程度由低到高排列，正确的是（　）。","options":["关税同盟→自由贸易区→共同市场→经济联盟","自由贸易区→关税同盟→共同市场→经济联盟","共同市场→自由贸易区→经济联盟→关税同盟","经济联盟→共同市场→关税同盟→自由贸易区"],"answer":1,"explanation":"口诀“自关共经”：自由贸易区（内部免税）→关税同盟（+对外统一关税）→共同市场（+要素自由流动）→经济联盟（+政策协调统一）。"},{"id":"c10q2","chapter":10,"stem":"自由贸易区与关税同盟的根本区别是（　）。","options":["自由贸易区成员对非成员实行统一关税","关税同盟成员对非成员实行共同对外关税，自由贸易区各成员保留各自的对外关税","关税同盟内部仍征收关税","自由贸易区允许要素自由流动"],"answer":1,"explanation":"两者内部都免税，区别在对外：关税同盟有共同对外关税，自由贸易区各成员对外关税自定（故需原产地规则防转口）。陷阱：要素自由流动是共同市场才有的。"},{"id":"c10q3","chapter":10,"stem":"贸易创造效应指的是（　）。","options":["进口从低成本非成员国转向高成本成员国","结成关税同盟后，成员国以更低成本的伙伴国进口替代本国高成本生产，资源配置改善","成员国之间贸易量减少","对非成员国贸易完全停止"],"answer":1,"explanation":"贸易创造是“创造”了原本不存在的低成本进口，替代国内高成本生产，是福利增进效应。陷阱：A是贸易转移，方向正好相反。"},{"id":"c10q4","chapter":10,"stem":"贸易转移效应指的是（　）。","options":["进口来源从高成本成员国转向低成本非成员国","因关税同盟的歧视性优惠，进口从低成本非成员国转向高成本成员国，资源配置恶化","国内生产替代进口","出口市场转移到成员国"],"answer":1,"explanation":"贸易转移是被关税优惠“扭”过去的：买贵不买贱，是福利损失效应。陷阱：判断关键是进口来源的成本高低变化——创造是变低，转移是变高。"},{"id":"c10q5","chapter":10,"stem":"共同市场在关税同盟基础上增加的内容是（　）。","options":["共同对外关税","生产要素（劳动、资本）在成员国间自由流动","统一货币","统一财政政策"],"answer":1,"explanation":"共同市场＝关税同盟+要素自由流动。陷阱：统一货币、政策协调是经济联盟（更高阶段）的内容，别提前。"},{"id":"c10q6","chapter":10,"stem":"关税同盟的净福利效应取决于（　）。","options":["成员国数量多少","贸易创造收益与贸易转移损失的比较","对外关税是否为零","是否实行共同货币"],"answer":1,"explanation":"创造>转移则净福利为正，反之则为负，这是关税同盟理论的核心结论。陷阱：成员多不必然福利好，关键看两种效应的大小对比。"}]};
+var CHAPTERS = DATA.chapters;
+var QUESTIONS = DATA.questions;
+var QBYID = {};
+QUESTIONS.forEach(function(q){ QBYID[q.id] = q; });
+var CHAP = {};
+CHAPTERS.forEach(function(c){ CHAP[c.chapter] = c; });
+var LETTERS = ["A","B","C","D"];
+
+/* ---------- 本地存档（localStorage，失败则退回内存） ---------- */
+var STORE_KEY = "guomao-quiz-v1";
+var memoryStore = null;
+function defaultState(){ return { wrong: [], perQ: {}, sessions: [] }; }
+function loadState(){
+  try{
+    var raw = window.localStorage.getItem(STORE_KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && s.perQ && s.wrong) return s; }
+  }catch(e){ if(memoryStore) return memoryStore; }
+  return defaultState();
+}
+var state = loadState();
+function saveState(){
+  memoryStore = state;
+  try{ window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ---------- 工具 ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function show(view){
+  ["view-home","view-quiz","view-result","view-wrong"].forEach(function(v){
+    $(v).classList.toggle("hidden", v !== view);
+  });
+  window.scrollTo(0,0);
+}
+function pct(c,t){ return t ? Math.round(c/t*100) : null; }
+
+/* ---------- 首页 ---------- */
+function renderHome(){
+  var total = 0, correct = 0;
+  Object.keys(state.perQ).forEach(function(id){
+    total += state.perQ[id].t; correct += state.perQ[id].c;
+  });
+  $("st-total").textContent = total;
+  $("st-acc").textContent = total ? pct(correct,total) + "%" : "—";
+  $("st-wrong").textContent = state.wrong.length;
+
+  var wq = $("btn-wrong-quiz");
+  wq.disabled = state.wrong.length === 0;
+  $("wrong-quiz-sub").textContent = state.wrong.length
+    ? "共 " + state.wrong.length + " 道，答对移出" : "错题本是空的，先去刷题";
+
+  var html = "";
+  CHAPTERS.forEach(function(c){
+    var qs = QUESTIONS.filter(function(q){ return q.chapter === c.chapter; });
+    var done = 0, t = 0, ok = 0;
+    qs.forEach(function(q){
+      var p = state.perQ[q.id];
+      if(p && p.t > 0){ done++; t += p.t; ok += p.c; }
+    });
+    var meta = done === 0
+      ? "<b>6题</b><br>还没刷"
+      : "<b>" + done + "/6 已答</b><br>正确率 " + pct(ok,t) + "%";
+    html += '<button class="chap" data-chapter="' + c.chapter + '">'
+      + '<span class="num">' + c.chapter + '</span>'
+      + '<span class="mid"><span class="t">第' + c.chapter + '章 ' + esc(c.title) + '</span><br>'
+      + '<span class="f">' + esc(c.focus) + '</span></span>'
+      + '<span class="meta">' + meta + '</span></button>';
+  });
+  $("chap-list").innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll(".chap"), function(btn){
+    btn.addEventListener("click", function(){
+      var ch = parseInt(btn.getAttribute("data-chapter"), 10);
+      startQuiz("第" + ch + "章 " + CHAP[ch].title,
+        shuffle(QUESTIONS.filter(function(q){ return q.chapter === ch; }).map(function(q){ return q.id; })));
+    });
+  });
+
+  if(!state.sessions.length){
+    $("session-box").innerHTML = '<div class="empty">还没有完整刷完一轮，刷完这里出成绩单。</div>';
+  }else{
+    var rows = state.sessions.slice(-5).reverse().map(function(s){
+      var d = new Date(s.at);
+      var when = (d.getMonth()+1) + "月" + d.getDate() + "日 "
+        + ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
+      return '<div class="session"><span>' + esc(s.mode) + '<br><span class="when">' + when + '</span></span>'
+        + '<span><b>' + s.correct + "/" + s.total + '</b> · ' + pct(s.correct,s.total) + '%</span></div>';
+    }).join("");
+    $("session-box").innerHTML = '<div class="sessions">' + rows + '</div>';
+  }
+  show("view-home");
+}
+
+/* ---------- 答题 ---------- */
+var session = null;
+function startQuiz(mode, ids){
+  if(!ids.length) return;
+  session = { mode: mode, queue: ids, idx: 0, correct: 0, answers: [], locked: false };
+  $("quiz-mode").textContent = mode;
+  show("view-quiz");
+  renderQuestion();
+}
+function renderQuestion(){
+  var q = QBYID[session.queue[session.idx]];
+  session.locked = false;
+  $("progress-bar").style.width = (session.idx / session.queue.length * 100) + "%";
+  $("progress-text").textContent = "第 " + (session.idx+1) + " / " + session.queue.length
+    + " 题 · 已答对 " + session.correct + " 题";
+  $("q-tag").textContent = "第" + q.chapter + "章 " + CHAP[q.chapter].title;
+  $("q-stem").textContent = q.stem;
+  var ex = $("q-explain");
+  ex.className = "explain"; ex.innerHTML = "";
+  $("btn-next").className = "next-btn";
+  $("btn-next").textContent = session.idx === session.queue.length - 1 ? "看成绩单" : "下一题";
+
+  var box = $("q-opts");
+  box.innerHTML = "";
+  q.options.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span>' + esc(opt) + '</span>';
+    b.addEventListener("click", function(){ choose(i); });
+    box.appendChild(b);
+  });
+}
+function choose(i){
+  if(session.locked) return;
+  session.locked = true;
+  var q = QBYID[session.queue[session.idx]];
+  var ok = i === q.answer;
+  if(ok) session.correct++;
+  session.answers.push({ id: q.id, chosen: i, ok: ok });
+
+  var p = state.perQ[q.id] || { t: 0, c: 0 };
+  p.t++; if(ok) p.c++;
+  state.perQ[q.id] = p;
+  var wi = state.wrong.indexOf(q.id);
+  if(ok && wi >= 0) state.wrong.splice(wi, 1);
+  if(!ok && wi < 0) state.wrong.push(q.id);
+  saveState();
+
+  var btns = $("q-opts").children;
+  for(var k = 0; k < btns.length; k++){
+    btns[k].disabled = true;
+    if(k === q.answer) btns[k].classList.add("is-ok");
+    else if(k === i) btns[k].classList.add("is-bad");
+    else btns[k].classList.add("dim");
+  }
+  var ex = $("q-explain");
+  ex.className = "explain show " + (ok ? "ok" : "bad");
+  ex.innerHTML = '<div class="verdict">' + (ok ? "答对了" : "答错了，正确答案 " + LETTERS[q.answer])
+    + '</div>' + esc(q.explanation)
+    + (ok ? "" : '<div style="margin-top:6px;font-weight:700">已加入错题本，之后重练答对会自动移出。</div>');
+  $("progress-bar").style.width = ((session.idx+1) / session.queue.length * 100) + "%";
+  $("progress-text").textContent = "第 " + (session.idx+1) + " / " + session.queue.length
+    + " 题 · 已答对 " + session.correct + " 题";
+  $("btn-next").className = "next-btn show";
+  $("btn-next").scrollIntoView({ block: "nearest" });
+}
+$("btn-next").addEventListener("click", function(){
+  if(session.idx < session.queue.length - 1){ session.idx++; renderQuestion(); }
+  else finishQuiz();
+});
+$("btn-exit").addEventListener("click", renderHome);
+
+/* ---------- 成绩单 ---------- */
+function finishQuiz(){
+  var total = session.queue.length, correct = session.correct;
+  state.sessions.push({ mode: session.mode, total: total, correct: correct, at: Date.now() });
+  if(state.sessions.length > 30) state.sessions = state.sessions.slice(-30);
+  saveState();
+
+  $("result-title").textContent = "成绩单";
+  $("result-sub").textContent = session.mode + " · 共 " + total + " 题";
+  var p = pct(correct, total);
+  $("result-pct").textContent = p + "%";
+  $("result-of").textContent = "答对 " + correct + " / " + total + " 题";
+  $("result-word").textContent =
+    p >= 90 ? "很稳，保持手感，考前再过一遍错题。" :
+    p >= 75 ? "不错，把下面错题的解析看完再刷一轮。" :
+    p >= 60 ? "及格线附近，重点补正确率最低的那章。" :
+              "先看下面每道错题的解析，再按章逐章刷。";
+
+  var byChap = {};
+  session.answers.forEach(function(a){
+    var ch = QBYID[a.id].chapter;
+    byChap[ch] = byChap[ch] || { t: 0, c: 0 };
+    byChap[ch].t++; if(a.ok) byChap[ch].c++;
+  });
+  $("result-breakdown").innerHTML = Object.keys(byChap).sort(function(a,b){return a-b;}).map(function(ch){
+    var v = byChap[ch];
+    return '<div class="bd-row"><span class="name">第' + ch + '章 ' + esc(CHAP[ch].title) + '</span>'
+      + '<span class="bar"><i style="width:' + pct(v.c,v.t) + '%"></i></span>'
+      + '<span class="n">' + v.c + '/' + v.t + ' · ' + pct(v.c,v.t) + '%</span></div>';
+  }).join("");
+
+  var wrongs = session.answers.filter(function(a){ return !a.ok; });
+  if(!wrongs.length){
+    $("result-wrong-box").innerHTML = '<h2>本轮错题</h2><div class="empty">全对，没有错题。</div>';
+  }else{
+    $("result-wrong-box").innerHTML = '<h2>本轮错题（' + wrongs.length + '道，已进错题本）</h2>'
+      + wrongs.map(function(a){
+          var q = QBYID[a.id];
+          return '<div class="review-item"><span class="qtag">第' + q.chapter + '章 '
+            + esc(CHAP[q.chapter].title) + '</span><p class="stem">' + esc(q.stem) + '</p>'
+            + '<div class="ans">你选 <span class="mine">' + LETTERS[a.chosen] + '. ' + esc(q.options[a.chosen])
+            + '</span><br>正确答案 <span class="right">' + LETTERS[q.answer] + '. ' + esc(q.options[q.answer])
+            + '</span></div><div class="exp">' + esc(q.explanation) + '</div></div>';
+        }).join("");
+  }
+  var rw = $("btn-result-wrong");
+  rw.disabled = state.wrong.length === 0;
+  $("result-wrong-sub").textContent = state.wrong.length
+    ? "错题本共 " + state.wrong.length + " 道" : "错题本是空的";
+  show("view-result");
+}
+$("btn-again").addEventListener("click", function(){
+  startQuiz(session.mode, shuffle(session.queue));
+});
+$("btn-result-home").addEventListener("click", renderHome);
+$("btn-result-wrong").addEventListener("click", function(){
+  startQuiz("重练错题", shuffle(state.wrong));
+});
+
+/* ---------- 错题本 ---------- */
+function renderWrong(){
+  $("wrong-sub").textContent = state.wrong.length
+    ? "共 " + state.wrong.length + " 道。重练答对后自动移出。"
+    : "错题本是空的。刷题答错的题会自动收进来。";
+  $("btn-wrong-start").style.display = state.wrong.length ? "" : "none";
+  $("btn-wrong-clear").disabled = !state.wrong.length;
+  $("btn-wrong-clear").textContent = "清空错题本";
+  clearArmed = false;
+  var sorted = state.wrong.slice().sort(function(a,b){
+    return QBYID[a].chapter - QBYID[b].chapter;
+  });
+  $("wrong-items").innerHTML = sorted.map(function(id){
+    var q = QBYID[id];
+    return '<details class="review-item"><summary>【第' + q.chapter + '章 '
+      + esc(CHAP[q.chapter].title) + '】' + esc(q.stem) + '</summary>'
+      + '<div class="ans" style="margin-top:8px">正确答案 <span class="right">'
+      + LETTERS[q.answer] + '. ' + esc(q.options[q.answer]) + '</span></div>'
+      + '<div class="exp">' + esc(q.explanation) + '</div></details>';
+  }).join("");
+  show("view-wrong");
+}
+var clearArmed = false;
+$("btn-wrong-clear").addEventListener("click", function(){
+  if(!clearArmed){
+    clearArmed = true;
+    this.textContent = "再点一次确认清空";
+    return;
+  }
+  state.wrong = [];
+  saveState();
+  renderWrong();
+});
+$("btn-wrong-home").addEventListener("click", renderHome);
+$("btn-wrong-start").addEventListener("click", function(){
+  startQuiz("重练错题", shuffle(state.wrong));
+});
+
+/* ---------- 首页按钮 ---------- */
+$("btn-mixed").addEventListener("click", function(){
+  startQuiz("混合随机 · 全部60题", shuffle(QUESTIONS.map(function(q){ return q.id; })));
+});
+$("btn-wrong-quiz").addEventListener("click", function(){
+  startQuiz("重练错题", shuffle(state.wrong));
+});
+$("btn-wrong-list").addEventListener("click", renderWrong);
+var resetArmed = false;
+$("btn-reset").addEventListener("click", function(){
+  if(!resetArmed){
+    resetArmed = true;
+    this.textContent = "再点一次确认清空全部进度";
+    return;
+  }
+  state = defaultState();
+  saveState();
+  resetArmed = false;
+  this.textContent = "清空全部进度和错题本";
+  renderHome();
+});
+
+renderHome();
+</script>
+</body>
+</html>
